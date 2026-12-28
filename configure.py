@@ -310,7 +310,7 @@ cflags_donut = [
 ]
 
 
-config.linker_version = "Wii/1.3"
+config.linker_version = "Wii/1.5"
 
 
 # Helper function for Revolution libraries

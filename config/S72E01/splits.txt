@@ -2796,6 +2796,10 @@ donut/scn/step/hero/Guard.cpp:
 	.text       start:0x803385F8 end:0x803386B4
 	.rodata     start:0x80419D00 end:0x80419D50
 
+donut/scn/step/hero/Hang.cpp:
+	.text       start:0x803386B4 end:0x80338CFC
+	.sdata2     start:0x80562BC8 end:0x80562BD8
+
 donut/scn/step/hero/IndiviUtil.cpp:
 	.text       start:0x803418A4 end:0x80341C74
 	.data       start:0x80484CD0 end:0x80484D28
@@ -2803,6 +2807,14 @@ donut/scn/step/hero/IndiviUtil.cpp:
 
 donut/scn/step/hero/Invincible.cpp:
 	.text       start:0x80342180 end:0x803429D0
+
+donut/scn/step/hero/MoveLimit.cpp:
+	.text       start:0x8034E5FC end:0x8034EA98
+	.sdata2     start:0x80562D38 end:0x80562D40
+
+donut/scn/step/hero/MoveLimitResponseCtrl.cpp:
+	.text       start:0x8034EA98 end:0x8034EAD8
+	.sdata2     start:0x80562D40 end:0x80562D48
 
 donut/scn/step/spstop/Manager.cpp:
 	.text       start:0x803D0B9C end:0x803D0E90

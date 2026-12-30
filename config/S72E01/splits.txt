@@ -2743,6 +2743,9 @@ donut/scn/step/chara/Shake.cpp:
 	.rodata     start:0x80417988 end:0x80417A20
 	.sdata2     start:0x80560D48 end:0x80560D60
 
+donut/scn/step/chara/WorldCage.cpp:
+	.text       start:0x802734E0 end:0x802739E0
+
 donut/scn/step/enemy/CustomBase.cpp:
 	.text       start:0x80281E20 end:0x80281FBC
 	.data       start:0x80471B80 end:0x80471BD8

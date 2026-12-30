@@ -43,12 +43,12 @@ public:
     // Merged into mcoll::detail::DetectArg::isPassThroughLand() const
     bool canReceive() const;
 private:
-    /* 0x0 */ Hero *mHero;
-    /* 0x4 */ hel::common::PointerWrapper<Hang> mParent;
-    /* 0x8 */ hel::common::PointerWrapper<Hang> mChild;
-    /* 0xC */ bool mCanReceive;
-    /* 0xD */ bool mCanHang;
-    /* 0xE */ bool mIsHangNow;
+    /* 0x00 */ Hero *mHero;
+    /* 0x04 */ hel::common::PointerWrapper<Hang> mParent;
+    /* 0x08 */ hel::common::PointerWrapper<Hang> mChild;
+    /* 0x0C */ bool mCanReceive;
+    /* 0x0D */ bool mCanHang;
+    /* 0x0E */ bool mIsHangNow;
     /* 0x10 */ s32 mInterval;
 };
 

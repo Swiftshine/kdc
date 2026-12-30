@@ -20,10 +20,10 @@ public:
     hel::math::Vector3 spaceJumpTargetPos() const;
     void setWorldCageLimitRect(const hel::geo::Rect& rRect);
 private:
-    /* 0x0 */ Hero *mHero;
-    /* 0x4 */ u32 m_4;
-    /* 0x8 */ float m_8;
-    /* 0xC */ float m_C;
+    /* 0x00 */ Hero *mHero;
+    /* 0x04 */ u32 m_4;
+    /* 0x08 */ float m_8;
+    /* 0x0C */ float m_C;
     /* 0x10 */ float m_10;
     /* 0x14 */ hel::geo::Rect mWorldCageLimit;
 };

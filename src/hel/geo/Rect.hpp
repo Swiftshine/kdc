@@ -23,7 +23,7 @@ public:
     void adjustAspectShrink(float arg1);
     void transInternal(const Rect& rOther);
     void margeUnion(const Rect& rOther);
-private:
+public:
     float mMinY;
     float mMaxY;
     float mMinX;

@@ -27,6 +27,12 @@ namespace Math {
         f32 sinFIDX = nw4r::math::SinFIdx(fidx);
         return sinFIDX;
     }
+
+    template <typename T>
+    const T &Min(const T &val1, const T &val2);
+
+    template <typename T>
+    const T &Max(const T &val1, const T &val2);
 }
 
 }

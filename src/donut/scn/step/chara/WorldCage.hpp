@@ -19,7 +19,7 @@ public:
     bool isCorrectedByMovedRect() const;
     hel::geo::Rect getLimitRect() const;
     hel::math::Vector2 getCorrectedDiff() const;
-    void changePadding(float arg1, float arg2);
+    void changePadding(float paddingX, float paddingY);
     // Merged into nururi::Nururi::isValid() const
     bool isValid() const;
     // Merged into app::Reset::canFrameUpdate() const
@@ -31,8 +31,8 @@ private:
     /* 0x09 */ bool m_9;
     /* 0x0A */ bool mIsCorrected;
     /* 0x0B */ bool mIsCorrectedByMovedRect;
-    /* 0x0C */ float m_C;
-    /* 0x10 */ float m_10;
+    /* 0x0C */ float mPaddingX;
+    /* 0x10 */ float mPaddingY;
     /* 0x14 */ hel::math::Vector2 mCorrectedDiff;
     /* 0x1C */ hel::geo::Rect m_1C;
 };

@@ -11,6 +11,10 @@
 #include "scn/step/hero/Manager.hpp"
 #include "scn/step/map/DataFile.hpp"
 #include "scn/step/spstop/Manager.hpp"
+#include "scn/step/camera/MainCamera.hpp"
+#include "scn/step/camera/CameraController.hpp"
+#include "scn/step/core/MoveLimit.hpp"
+
 #include <hel/common/ScopedPtr.hpp>
 
 // clang-format off
@@ -28,7 +32,6 @@ namespace scn { namespace step {
         class PermEffect { };
         class PreLoadReq { };
         class PauseManager { };
-        class MoveLimit;
     }
 
     namespace effect {
@@ -58,11 +61,9 @@ namespace scn { namespace step {
     }
 
     namespace camera {
-        class CameraController;
         class BgCamera { };
         class CameraAccessor { };
         class DebugCamera { };
-        class MainCamera;
         class InvidiCameraManager { };
     }
 

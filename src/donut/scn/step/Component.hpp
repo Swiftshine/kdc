@@ -28,7 +28,7 @@ namespace scn { namespace step {
         class PermEffect { };
         class PreLoadReq { };
         class PauseManager { };
-        class MoveLimit { };
+        class MoveLimit;
     }
 
     namespace effect {
@@ -58,11 +58,11 @@ namespace scn { namespace step {
     }
 
     namespace camera {
-        class CameraController { };
+        class CameraController;
         class BgCamera { };
         class CameraAccessor { };
         class DebugCamera { };
-        class MainCamera { };
+        class MainCamera;
         class InvidiCameraManager { };
     }
 
@@ -143,6 +143,9 @@ public:
     debug::GeneralDrawer* debugGeneralDrawer();
     debug::ObjInfoRepos* debugObjInfoRepos();
     hero::Manager* heroManager();
+    camera::MainCamera *mainCamera() const;
+    camera::CameraController *cameraController() const;
+    core::MoveLimit *moveLimit();
 private:
     /* 0x00 */ ScopedPtr<Context> mContext;
     /* 0x04 */ ScopedPtr<map::DataFile> mDataFile;

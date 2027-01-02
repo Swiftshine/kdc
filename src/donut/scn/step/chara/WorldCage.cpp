@@ -2,6 +2,8 @@
 
 #include <hel/math/Math.hpp>
 
+#define MOVED_RECT_MAGIC_VALUE 0.0000099999997f
+
 using namespace scn::step::chara;
 
 WorldCage::WorldCage(scn::step::Component &rComp, gobj::Location &rArg2, float paddingX, float paddingY)
@@ -17,8 +19,62 @@ WorldCage::WorldCage(scn::step::Component &rComp, gobj::Location &rArg2, float p
     , m_1C(getLimitRect())
 {}
 
+// https://decomp.me/scratch/KzlHP
 void WorldCage::proc() {
+    mIsCorrected = false;
+    mIsCorrectedByMovedRect = false;
+    mCorrectedDiff = hel::math::Vector2::ZERO;
 
+    if (!mIsValid) return;
+
+    hel::geo::Rect limitRect = getLimitRect();
+    hel::math::Vector3 prevPos = m_4->prevPos();
+    hel::math::Vector3 correctedPos = m_4->pos();
+
+    if (m_9) {
+        hel::geo::Rect rect = getLimitRect();
+        rect.mMinY += 0.5f;
+        rect.mMinX -= 0.5f;
+        rect.mMaxX += 0.5f;
+        rect.mMaxY -= 0.5f;
+
+        if (!rect.isInclude(prevPos.x, prevPos.y)) return;
+    }
+
+    if (correctedPos.x < limitRect.mMinX) {
+        correctedPos.x = limitRect.mMinX;
+
+        mIsCorrected = true;
+
+        if (!hel::math::Math::Equals(limitRect.mMinX, m_1C.mMinX, MOVED_RECT_MAGIC_VALUE))
+            mIsCorrectedByMovedRect = true;
+    }
+
+    if (limitRect.mMaxX < correctedPos.x) {
+        correctedPos.x = limitRect.mMaxX;
+
+        mIsCorrected = true;
+
+        if (!hel::math::Math::Equals(limitRect.mMaxX, m_1C.mMaxX, MOVED_RECT_MAGIC_VALUE))
+            mIsCorrectedByMovedRect = true;
+    }
+
+    if (limitRect.mMinY < correctedPos.y) {
+        correctedPos.y = limitRect.mMinY;
+
+        mIsCorrected = true;
+
+        if (!hel::math::Math::Equals(limitRect.mMinY, m_1C.mMinY, MOVED_RECT_MAGIC_VALUE))
+            mIsCorrectedByMovedRect = true;
+    }
+
+    hel::math::Vector3 pos = m_4->pos();
+    hel::math::Vector3 correctedDiff = correctedPos;
+    correctedDiff -= pos;
+    hel::math::Vector3 correctedDiffCopy = correctedDiff;
+    mCorrectedDiff = correctedDiffCopy.getXY();
+    m_4->setPos(correctedPos);
+    m_1C = limitRect;
 }
 
 #pragma dont_inline on

@@ -33,6 +33,8 @@ namespace Math {
 
     template <typename T>
     const T &Max(const T &val1, const T &val2);
+
+    bool Equals(float arg1, float arg2, float arg3);
 }
 
 }

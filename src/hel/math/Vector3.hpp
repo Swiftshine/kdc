@@ -60,11 +60,7 @@ namespace hel { namespace math {
             return stack2;
         }
         void operator+=(const Vector3& rOther);
-        void operator-=(const Vector3& rOther) {
-            x -= rOther.x;
-            y -= rOther.y;
-            z -= rOther.z;
-        }
+        void operator-=(const Vector3& rOther);
         void operator*=(f32 scalar);
         void operator/=(f32 scalar);
         Vector3 operator*(float scalar) const;

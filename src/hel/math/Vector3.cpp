@@ -195,3 +195,9 @@ void Vector3::scale(const Vector3& rOther) {
 void Vector3::getScaled(const Vector3& rOther) const {
     const_cast<Vector3*>(this)->scale(rOther);
 }
+
+void Vector3::operator-=(const Vector3& rOther) {
+    x -= rOther.x;
+    y -= rOther.y;
+    z -= rOther.z;
+}

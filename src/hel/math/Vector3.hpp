@@ -2,6 +2,7 @@
 #define HEL_MATH_VECTOR3_HPP
 
 #include <nw4r/math.h>
+#include <hel/math/Vector2.hpp>
 
 namespace hel { namespace math {
     //TODO: Could this inherit nw4r::math::VEC3?
@@ -73,6 +74,10 @@ namespace hel { namespace math {
         f32 setLength(f32);
         f32 cos(const Vector3& rOther) const;
         f32 dot(const Vector3& rOther) const;
+
+        hel::math::Vector2 getXY() const {
+            return hel::math::Vector2(x, y);
+        }
 
         bool isZero() const {
             return x == ZERO.x && y == ZERO.y && z == ZERO.z;

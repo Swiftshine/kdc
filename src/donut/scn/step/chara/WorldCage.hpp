@@ -26,7 +26,7 @@ public:
     bool isCorrected() const;
 private:
     /* 0x00 */ scn::step::Component *mComp;
-    /* 0x04 */ gobj::Location *m_4;
+    /* 0x04 */ gobj::Location *mLocation;
     /* 0x08 */ bool mIsValid;
     /* 0x09 */ bool m_9;
     /* 0x0A */ bool mIsCorrected;
@@ -34,7 +34,7 @@ private:
     /* 0x0C */ float mPaddingX;
     /* 0x10 */ float mPaddingY;
     /* 0x14 */ hel::math::Vector2 mCorrectedDiff;
-    /* 0x1C */ hel::geo::Rect m_1C;
+    /* 0x1C */ hel::geo::Rect mLimitRect;
 };
 
 }}}

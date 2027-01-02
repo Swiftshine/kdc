@@ -1408,7 +1408,7 @@ config.libs = [
             Object(Equivalent, "donut/scn/step/chara/Shake.cpp"),
             Object(Equivalent, "donut/scn/step/chara/HitPoint.cpp"),
             Object(Equivalent, "donut/scn/step/chara/HitStop.cpp"),
-            Object(NonMatching, "donut/scn/step/chara/WorldCage.cpp"),
+            Object(Equivalent, "donut/scn/step/chara/WorldCage.cpp"),
         ],
     },
     {
